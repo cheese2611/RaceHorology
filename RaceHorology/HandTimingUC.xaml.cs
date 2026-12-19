@@ -21,7 +21,7 @@ namespace RaceHorology
 
   public class HandTimingDevices
   {
-    public static IHandTiming CreateHandTiming(string device, string devicePort)
+    public static IHandTiming CreateHandTiming(string device, string devicePort, int deviceBitRate)
     {
       IHandTiming handTiming = null;
 
@@ -35,6 +35,9 @@ namespace RaceHorology
           break;
         case "TagHeuerPPro":
           handTiming = new TagHeuer(devicePort);
+          break;
+        case "MicrogateRacetime2":
+          handTiming = new MicrogateRacetime2HandTiming(devicePort, deviceBitRate);
           break;
         case "File":
           handTiming = new FromFileHandTiming(devicePort);
@@ -81,6 +84,9 @@ namespace RaceHorology
       cmbDevicePort.ItemsSource = _comPorts.Items;
       cmbDevicePort.SelectedValuePath = "Port";
 
+      foreach (var rate in MicrogateRacetime2HandTiming.SupportedBitRates)
+        cmbDeviceBitRate.Items.Add(rate);
+
       loadLastConfig();
     }
 
@@ -113,12 +119,15 @@ namespace RaceHorology
     {
       cmbDevice.SelectCBItem(Properties.Settings.Default.HandTiming_LastDevice);
       cmbDevicePort.SelectedValue = Properties.Settings.Default.HandTiming_LastDevicePort;
+      cmbDeviceBitRate.SelectedItem = Properties.Settings.Default.HandTiming_LastDeviceBitRate;
     }
 
     private void storeLastConfig()
     {
       Properties.Settings.Default.HandTiming_LastDevice = (cmbDevice.SelectedItem as CBItem)?.Value.ToString();
       Properties.Settings.Default.HandTiming_LastDevicePort = cmbDevicePort.SelectedValue?.ToString();
+      if (cmbDeviceBitRate.SelectedItem is int bitRate)
+        Properties.Settings.Default.HandTiming_LastDeviceBitRate = bitRate;
     }
 
 
@@ -127,6 +136,7 @@ namespace RaceHorology
       cmbDevice.Items.Add(new CBItem { Text = "ALGE Timy (RS-232)", Value = "ALGETimy" });
       cmbDevice.Items.Add(new CBItem { Text = "ALGE Timy (USB)", Value = "ALGETimyUSB" });
       cmbDevice.Items.Add(new CBItem { Text = "Tag Heuer (Pocket Pro)", Value = "TagHeuerPPro" });
+      cmbDevice.Items.Add(new CBItem { Text = "Microgate Racetime 2", Value = "MicrogateRacetime2" });
       cmbDevice.Items.Add(new CBItem { Text = "Datei", Value = "File" });
     }
 
@@ -156,14 +166,18 @@ namespace RaceHorology
     {
       bool bFile = object.Equals((cmbDevice.SelectedItem as CBItem)?.Value, "File");
       bool bAlgeUSB= object.Equals((cmbDevice.SelectedItem as CBItem)?.Value, "ALGETimyUSB");
+      bool bRacetime2 = object.Equals((cmbDevice.SelectedItem as CBItem)?.Value, "MicrogateRacetime2");
 
       cmbDevicePort.IsEnabled = !bFile && !bAlgeUSB;
+      lblDeviceBitRate.Visibility = bRacetime2 ? Visibility.Visible : Visibility.Collapsed;
+      cmbDeviceBitRate.Visibility = bRacetime2 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void btnDeviceLoad_Click(object sender, RoutedEventArgs e)
     {
       string device = (cmbDevice.SelectedItem as CBItem)?.Value.ToString();
       string devicePort = cmbDevicePort.SelectedValue?.ToString();
+      int deviceBitRate = cmbDeviceBitRate.SelectedItem is int bitRate ? bitRate : Properties.Settings.Default.HandTiming_LastDeviceBitRate;
       string deviceStartOrFinish = (cmbCalcDeviceStartOrFinish.SelectedItem as CBItem)?.Value.ToString();
 
       if (device=="File")
@@ -177,7 +191,7 @@ namespace RaceHorology
           return;
       }
 
-      IHandTiming handTiming = HandTimingDevices.CreateHandTiming(device, devicePort);
+      IHandTiming handTiming = HandTimingDevices.CreateHandTiming(device, devicePort, deviceBitRate);
 
       Progress<StdProgress> progress = new Progress<StdProgress>();
       StdProgressDlg dlgProgress = new StdProgressDlg();

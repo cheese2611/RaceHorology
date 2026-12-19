@@ -145,6 +145,18 @@ namespace RaceHorology.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2400")]
+        public int HandTiming_LastDeviceBitRate {
+            get {
+                return ((int)(this["HandTiming_LastDeviceBitRate"]));
+            }
+            set {
+                this["HandTiming_LastDeviceBitRate"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool AutoAddParticipants {
             get {

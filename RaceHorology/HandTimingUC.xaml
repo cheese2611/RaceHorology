@@ -37,6 +37,8 @@
     <ComboBox x:Name="cmbDevice" Grid.Row="1" Grid.Column="1" Margin="5" SelectionChanged="cmbDevice_SelectionChanged"/>
     <ComboBox x:Name="cmbDevicePort" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Margin="5"/>
     <Button x:Name="btnDeviceLoad" Content="Laden" Grid.Row="1" Grid.Column="4" Margin="5" Click="btnDeviceLoad_Click"/>
+    <Label x:Name="lblDeviceBitRate" Content="Bitrate:" HorizontalContentAlignment="Right" Grid.Row="2" Grid.Column="1" Margin="5" Visibility="Collapsed"/>
+    <ComboBox x:Name="cmbDeviceBitRate" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Margin="5" Visibility="Collapsed"/>
     <Button x:Name="btnDeviceDelete" Content="Handzeiten löschen" Grid.Row="2" Grid.Column="4" Margin="5" Click="btnDeviceDelete_Click"/>
 
       
