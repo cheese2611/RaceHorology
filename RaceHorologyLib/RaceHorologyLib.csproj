@@ -100,6 +100,7 @@
     <Compile Include="LiveTimeParticipantAssigning.cs" />
     <Compile Include="LiveTiming.cs" />
     <Compile Include="LiveTimingMeasurement.cs" />
+    <Compile Include="MicrogateRacetime2HandTiming.cs" />
     <Compile Include="MicrogateV1TimeMeasurement.cs" />
     <Compile Include="MicrogateV2TimeMeasurement.cs" />
     <Compile Include="ObjectExtensions.cs" />
